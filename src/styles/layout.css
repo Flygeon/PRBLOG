@@ -1,0 +1,190 @@
+app-nav-fab {
+  display: block;
+}
+
+.nav-fab {
+  right: var(--ds-space-6);
+}
+
+.recent__header .mdc-button {
+  margin-right: calc(var(--ds-space-2) * -1);
+}
+
+.detail__meta a.tag-chip {
+  text-decoration: none;
+}
+
+.post-card,
+.friend-card,
+.repo-card,
+.cp-card,
+.mat-expansion-panel {
+  box-shadow: var(--ds-shadow-card);
+}
+
+.tags-page .tags-page__title,
+.friends-page .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-3);
+}
+
+.tags-page__count,
+.friends-page__count {
+  font-size: var(--mat-sys-body-medium-size);
+  font-weight: var(--ds-weight-regular);
+  line-height: var(--mat-sys-body-medium-line-height);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.nav-fab__progress {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+}
+
+.nav-fab__percent {
+  font-size: var(--mat-sys-title-small-size);
+  font-weight: var(--ds-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-fab__menu {
+  display: none;
+}
+
+.nav-fab:not(.nav-fab--scrolled) .nav-fab__toggle {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(var(--ds-space-2));
+}
+
+.nav-fab--scrolled .nav-fab__toggle {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  --mat-fab-container-color: var(--mat-sys-primary-container);
+  --mat-fab-foreground-color: var(--mat-sys-on-primary-container);
+  --mat-fab-state-layer-color: var(--mat-sys-on-primary-container);
+  --mat-fab-ripple-color: color-mix(in srgb, var(--mat-sys-on-primary-container) 12%, transparent);
+}
+
+.nav-fab--scrolled .nav-fab__menu {
+  display: none;
+}
+
+.nav-fab .nav-fab__toggle,
+.nav-fab .nav-fab__toggle:hover,
+.nav-fab .nav-fab__toggle:focus,
+.nav-fab .nav-fab__toggle:active,
+.nav-fab .nav-fab__toggle:focus:active {
+  box-shadow: var(--ds-shadow-card);
+}
+
+.topbar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--ds-space-6);
+}
+
+.topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--ds-space-2);
+  border-radius: var(--mat-sys-corner-small);
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+}
+
+.topbar__brand:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: var(--ds-space-1);
+}
+
+.topbar__brand-avatar {
+  display: block;
+  flex: none;
+  width: calc(var(--ds-space-6) + var(--ds-space-1));
+  height: calc(var(--ds-space-6) + var(--ds-space-1));
+  border-radius: var(--mat-sys-corner-full);
+  object-fit: cover;
+}
+
+.topbar__brand-name {
+  font-size: var(--mat-sys-title-medium-size);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--mat-sys-title-medium-line-height);
+  letter-spacing: var(--mat-sys-title-medium-tracking);
+  white-space: nowrap;
+}
+
+.topbar__nav {
+  margin-left: 0;
+  padding: var(--ds-space-1) 0;
+}
+
+@media (max-width: 960px) {
+  .topbar__brand-name {
+    display: none;
+  }
+}
+
+.topbar__link {
+  padding: 0 calc(var(--ds-space-2) + var(--ds-space-1) / 2);
+}
+
+.shell__content > * > .home,
+.shell__content > * > .articles,
+.shell__content > * > .archive,
+.shell__content > * > .tags-page,
+.shell__content > * > .search,
+.shell__content > * > .projects,
+.shell__content > * > .friends-page,
+.shell__content > * > .about,
+.shell__content > * > .detail-layout,
+.shell__content > * > .detail--empty,
+.shell__content > * > .sub-page,
+.shell__content > * > .ds-page {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: var(--ds-space-6);
+  padding-right: var(--ds-space-6);
+}
+
+.shell__content > * > .detail-layout--no-toc {
+  max-width: 1100px;
+  justify-content: flex-start;
+}
+
+.shell__content > * > .comments {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 599px) {
+  .topbar__inner {
+    padding: 0 var(--ds-space-4) 0 var(--ds-space-6);
+  }
+
+  .topbar__brand-name {
+    display: inline;
+  }
+
+  .nav-fab {
+    right: var(--ds-space-4);
+  }
+
+  .nav-fab__menu {
+    display: flex;
+  }
+
+  .nav-fab:not(.nav-fab--scrolled) .nav-fab__toggle {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}

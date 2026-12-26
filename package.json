@@ -1,0 +1,29 @@
+{
+  "name": "cubk-blog-preact",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/check-design-system.mjs",
+    "build": "vite build && node scripts/generate-feed.mjs",
+    "test": "node --test tests/frontmatter.test.js",
+    "test:smoke": "npm run build && node scripts/smoke-routes.mjs",
+    "preview": "vite preview",
+    "check:ds": "node scripts/check-design-system.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.17",
+    "katex": "^0.17.0",
+    "marked": "^16.0.0",
+    "marked-alert": "^2.1.2",
+    "marked-footnote": "^1.4.0",
+    "marked-katex-extension": "^5.1.4",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.1",
+    "playwright-core": "^1.66.1",
+    "vite": "^7.0.0"
+  }
+}
