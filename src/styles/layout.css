@@ -37,6 +37,83 @@ app-nav-fab {
   color: var(--mat-sys-on-surface-variant);
 }
 
+.reactions {
+  position: relative;
+}
+
+.reaction-menu {
+  position: absolute;
+  top: calc(100% + var(--ds-space-2));
+  left: 0;
+  z-index: 20;
+  background: var(--mat-sys-surface-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: var(--ds-shadow-card);
+}
+
+.comments__reactions .reaction-menu {
+  left: auto;
+  right: 0;
+  top: calc(100% + var(--ds-space-1));
+}
+
+.editor .editor__logout {
+  margin-left: auto;
+}
+
+.annot-sheet .annot-sheet__inner {
+  max-height: inherit;
+}
+
+.annot-composer textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+}
+
+.annot-composer textarea:focus,
+.annot-reply textarea:focus {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: -1px;
+}
+
+.annot-reply textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  resize: vertical;
+}
+
+.annot-item__quote {
+  max-width: 100%;
+}
+
+::highlight(cp-annot) {
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 20%, transparent);
+}
+
+::highlight(cp-annot-hover) {
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 34%, transparent);
+}
+
+::highlight(cp-annot-active) {
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 48%, transparent);
+  text-decoration: underline;
+  text-decoration-color: var(--mat-sys-primary);
+}
+
 .nav-fab__progress {
   display: inline-flex;
   align-items: center;

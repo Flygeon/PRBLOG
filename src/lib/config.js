@@ -44,12 +44,15 @@ export const MARKDOWN_OPTS = {
   eagerImages: 3,
 };
 
-// The clone is fully static: it does not talk to the original author's backend.
+// Comments and annotations are served by the self-hosted Worker in ./server.
+// VITE_API_ORIGIN overrides the deployed Worker origin (e.g. for a custom domain).
 export const COMMENTS = {
-  enabled: false,
-  repo: '',
+  enabled: true,
+  repo: 'Flygeon/REBLOG',
   category: 'General',
-  annotations: false,
+  annotations: true,
+  apiOrigin: import.meta.env?.VITE_API_ORIGIN || 'https://flygeon-blog-api.xudaxian001.workers.dev',
+  refreshSeconds: 5,
 };
 
 export const SUBSCRIBE = { enabled: false };
