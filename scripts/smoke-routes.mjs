@@ -8,7 +8,24 @@ const edge = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/App
 const postFiles = (await readdir(new URL('../src/posts/', import.meta.url)))
   .filter((name) => name.endsWith('.md'))
   .map((name) => `/articles/${name.slice(0, -3)}`);
-const routes = ['/', '/articles', '/archive', '/tags', '/projects', '/links', '/friends', '/about', '/search', '/ds', '/subscribe', '/subscribe/confirm', '/subscribe/unsubscribe', '/not-found', '/feed.xml', ...postFiles];
+const metadataRoutes = {
+  '/feed.xml': {
+    contentType: 'application/rss+xml',
+    prefix: '<?xml',
+    includes: ['<rss', '<channel>', '<atom:link href="https://flygeon.top/feed.xml"'],
+  },
+  '/sitemap.xml': {
+    contentType: 'application/xml',
+    prefix: '<?xml',
+    includes: ['<urlset', '<loc>https://flygeon.top/</loc>', '<loc>https://flygeon.top/about</loc>'],
+  },
+  '/robots.txt': {
+    contentType: 'text/plain',
+    prefix: 'User-agent: *',
+    includes: ['Sitemap: https://flygeon.top/sitemap.xml'],
+  },
+};
+const routes = ['/', '/articles', '/archive', '/tags', '/projects', '/links', '/friends', '/about', '/search', '/ds', '/subscribe', '/subscribe/confirm', '/subscribe/unsubscribe', '/not-found', ...Object.keys(metadataRoutes), ...postFiles];
 const server = await preview({ preview: { host, port: 0, strictPort: true, open: false } });
 const address = server.httpServer.address();
 if (!address || typeof address === 'string') throw new Error('Vite preview did not expose a TCP port');
@@ -28,10 +45,14 @@ try {
       return intercepted.continue();
     });
     const response = await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' });
-    if (route === '/feed.xml') {
+    const expectedMeta = metadataRoutes[route];
+    if (expectedMeta) {
       const body = response ? await response.text() : '';
-      if (!response || response.status() !== 200 || !body.startsWith('<?xml') || !body.includes('<rss')) {
-        failures.push({ route, status: response?.status() ?? null, reason: 'invalid or missing feed.xml' });
+      const contentType = response?.headers()['content-type'] ?? '';
+      const invalid = !response || response.status() !== 200 || !contentType.includes(expectedMeta.contentType)
+        || !body.startsWith(expectedMeta.prefix) || expectedMeta.includes.some((marker) => !body.includes(marker));
+      if (invalid) {
+        failures.push({ route, status: response?.status() ?? null, contentType, reason: `invalid or missing ${route.slice(1)}` });
       }
       await page.close();
       continue;
