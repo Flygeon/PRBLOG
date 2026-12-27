@@ -100,20 +100,6 @@ app-nav-fab {
   max-width: 100%;
 }
 
-::highlight(cp-annot) {
-  background-color: color-mix(in srgb, var(--mat-sys-primary) 20%, transparent);
-}
-
-::highlight(cp-annot-hover) {
-  background-color: color-mix(in srgb, var(--mat-sys-primary) 34%, transparent);
-}
-
-::highlight(cp-annot-active) {
-  background-color: color-mix(in srgb, var(--mat-sys-primary) 48%, transparent);
-  text-decoration: underline;
-  text-decoration-color: var(--mat-sys-primary);
-}
-
 .nav-fab__progress {
   display: inline-flex;
   align-items: center;
