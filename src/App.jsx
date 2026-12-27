@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { installLinkInterceptor, parseRoute, useLocation } from './lib/router.js';
 import { s } from './lib/i18n.js';
 import { useTheme } from './lib/theme.js';
-import { peekPost, prefetchPages, resolveRouteData } from './lib/api.js';
+import { initSession, peekPost, prefetchPages, resolveRouteData } from './lib/api.js';
 import { installHistoryTransitionFlag, runViewTransition, transitionDirection } from './lib/viewTransition.js';
 import { PAGES, SITE } from './lib/config.js';
 import { Shell } from './components/Shell.jsx';
@@ -146,6 +146,7 @@ export function App() {
 
   useEffect(() => {
     prefetchPages();
+    initSession();
     document.documentElement.lang = 'zh-CN';
   }, []);
 

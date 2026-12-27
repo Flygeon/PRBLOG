@@ -48,7 +48,7 @@ export const MARKDOWN_OPTS = {
 // VITE_API_ORIGIN overrides the deployed Worker origin (e.g. for a custom domain).
 export const COMMENTS = {
   enabled: true,
-  repo: 'Flygeon/REBLOG',
+  repo: 'Flygeon/PRBLOG',
   category: 'General',
   annotations: true,
   apiOrigin: import.meta.env?.VITE_API_ORIGIN || 'https://flygeon-blog-api.xudaxian001.workers.dev',

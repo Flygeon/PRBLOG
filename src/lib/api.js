@@ -216,7 +216,9 @@ export async function initSession() {
   const url = new URL(window.location.href);
   const callback = url.searchParams.get('giscus');
   if (callback) {
-    setSession(callback, null);
+    sessionToken = callback;
+    sessionViewer = null;
+    sessionReady = false;
     url.searchParams.delete('giscus');
     const clean = url.pathname + url.search + url.hash;
     window.history.replaceState(null, '', clean || '/');
@@ -232,19 +234,11 @@ export async function initSession() {
   try {
     const data = await apiFetch('/api/session', { auth: true });
     if (data && data.user) {
-      sessionViewer = data.user;
-      storageSet(VIEWER_KEY, JSON.stringify(sessionViewer));
-      sessionReady = true;
-      emitSession();
+      setSession(sessionToken, data.user);
       return;
     }
   } catch (error) {
-    if (error.status === 401) {
-      storageSet(SESSION_KEY, '');
-      storageSet(VIEWER_KEY, '');
-      sessionToken = '';
-      sessionViewer = null;
-    }
+    if (error.status === 401) clearSession();
   }
   sessionReady = true;
   emitSession();
