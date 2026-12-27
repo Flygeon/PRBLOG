@@ -136,6 +136,7 @@ async function apiFetch(path, { method = 'GET', body, auth = true, timeoutMs = 2
     const error = new Error((data && data.error) || `HTTP ${response.status}`);
     error.status = response.status;
     error.code = data && data.code;
+    error.field = (data && data.field) || null;
     throw error;
   }
   return data;
@@ -208,7 +209,16 @@ export function startOAuth(returnTo = window.location.href) {
 }
 
 // Restores the session after the OAuth callback (?giscus=<sealed token>) or from storage.
-export async function initSession() {
+let sessionInitPromise = null;
+
+export function initSession() {
+  if (!sessionInitPromise) {
+    sessionInitPromise = restoreSession().finally(() => { sessionInitPromise = null; });
+  }
+  return sessionInitPromise;
+}
+
+async function restoreSession() {
   if (!apiEnabled()) {
     sessionReady = true;
     return;
@@ -279,6 +289,20 @@ function normalizeComment(comment) {
   const out = normalizeReplies([comment])[0] || {};
   out.replyCount = Array.isArray(out.replies) ? out.replies.length : 0;
   return out;
+}
+
+export async function submitFriendApplication(application) {
+  try {
+    const data = await apiFetch('/api/friend-links/applications', { method: 'POST', body: application });
+    const discussion = data && data.discussion;
+    if (!discussion || typeof discussion.url !== 'string' || !/^https?:\/\//i.test(discussion.url)) {
+      throw new Error('invalid application response');
+    }
+    return discussion;
+  } catch (error) {
+    if (error.status === 401) clearSession();
+    throw error;
+  }
 }
 
 export async function toggleReaction({ subjectId, content, active }) {

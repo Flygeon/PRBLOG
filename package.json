@@ -7,7 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/check-design-system.mjs",
     "build": "vite build && node scripts/generate-feed.mjs",
-    "test": "node --test tests/frontmatter.test.js tests/static-files.test.js",
+    "test": "node --test tests/frontmatter.test.js tests/static-files.test.js tests/friend-application.test.js",
     "test:smoke": "npm run build && node scripts/smoke-routes.mjs",
     "preview": "vite preview",
     "check:ds": "node scripts/check-design-system.mjs"

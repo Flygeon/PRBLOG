@@ -19,7 +19,7 @@ export function useSession() {
     viewer: state.viewer,
     ready: state.ready,
     isLoggedIn: Boolean(state.token && state.viewer),
-    login: () => startOAuth(window.location.href),
+    login: (returnTo = window.location.href) => startOAuth(returnTo),
     logout: () => logout(),
   };
 }

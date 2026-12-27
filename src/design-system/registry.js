@@ -187,7 +187,7 @@ export const PATTERNS = [
   {
     id: 'friends',
     name: '友链页',
-    prefixes: ['friends-page', 'friends', 'friend-card'],
+    prefixes: ['friends-page', 'friends', 'friend-card', 'friend-apply'],
     classes: ['page__header', 'section-title', 'section-sub'],
   },
   { id: 'about', name: '关于页', prefixes: ['about'] },
@@ -324,6 +324,7 @@ export const COMPONENTS = [
   'DsTabsDemo',
   'DsTagDemo',
   'FallbackBanner',
+  'FriendApplicationDialog',
   'Friends',
   'Highlighted',
   'Home',

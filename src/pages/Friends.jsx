@@ -1,6 +1,8 @@
-import { useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { peekLinks } from '../lib/api.js';
-import { Icon } from '../components/Icon.jsx';
+import { useSession } from '../lib/session.js';
+import { FriendApplicationDialog } from '../components/FriendApplicationDialog.jsx';
+import { Icon, MaterialButton } from '../components/Icon.jsx';
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -13,6 +15,18 @@ function shuffle(arr) {
 
 export function Friends({ s }) {
   const items = useMemo(() => shuffle(peekLinks()), []);
+  const session = useSession();
+  const [applyOpen, setApplyOpen] = useState(false);
+
+  useEffect(() => {
+    if (!session.ready) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('apply') !== '1') return;
+    url.searchParams.delete('apply');
+    url.searchParams.delete('auth_error');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    setApplyOpen(true);
+  }, [session.ready]);
 
   return (
     <app-about>
@@ -44,10 +58,12 @@ export function Friends({ s }) {
           ))}
         </section>
 
-        <div class="friends__note">
-          <p>欢迎交换友链！如果你也想出现在这里，可以通过 <a href="https://github.com/Flygeon" target="_blank" rel="noopener noreferrer">GitHub</a> 联系我。</p>
-          <p>申请格式：标题、头像、描述、网站地址。</p>
+        <div class="friends__apply">
+          <MaterialButton variant="filled" class="friends__apply-button" onClick={() => setApplyOpen(true)}>
+            <span class="mdc-button__label">{s.friendApplication.trigger}</span>
+          </MaterialButton>
         </div>
+        <FriendApplicationDialog open={applyOpen} onClose={() => setApplyOpen(false)} session={session} s={s} />
       </div>
     </app-about>
   );
