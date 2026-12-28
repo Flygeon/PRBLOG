@@ -44,14 +44,14 @@ export const MARKDOWN_OPTS = {
   eagerImages: 3,
 };
 
-// Comments and annotations are served by the self-hosted Worker in ./server.
-// VITE_API_ORIGIN overrides the deployed Worker origin (e.g. for a custom domain).
+// Comments, annotations and friend applications are served by the EdgeOne API in ./server.
+// VITE_API_ORIGIN overrides the deployed API origin (e.g. for local development).
 export const COMMENTS = {
   enabled: true,
   repo: 'Flygeon/PRBLOG',
   category: 'General',
   annotations: true,
-  apiOrigin: import.meta.env?.VITE_API_ORIGIN || 'https://flygeon-blog-api.xudaxian001.workers.dev',
+  apiOrigin: import.meta.env?.VITE_API_ORIGIN || 'https://api.flygeon.top',
   refreshSeconds: 5,
 };
 
