@@ -4,6 +4,7 @@ import {
   DsButtonDemo,
   DsCardDemo,
   DsCodeBlockDemo,
+  DsCollapseDemo,
   DsExpansionPanelDemo,
   DsFabDemo,
   DsFriendCardDemo,
@@ -24,6 +25,7 @@ import {
   EASINGS,
   ELEVATIONS,
   FONTS,
+  MOTION_PATTERNS,
   RADII,
   SPACING,
   TYPE_ROLES,
@@ -104,6 +106,8 @@ function renderControl(id) {
       );
     case 'code-block':
       return <DsCodeBlockDemo />;
+    case 'collapse-motion':
+      return <DsCollapseDemo />;
     case 'expansion-panel':
       return <DsExpansionPanelDemo />;
     default:
@@ -268,6 +272,24 @@ export function DesignSystem() {
                         <code class="ds-token-row__name">{item.cssVar}</code>
                         <span class="ds-token-row__value">{item.value}</span>
                       </div>
+                    ))}
+                  </div>
+                  <div class="ds-motion__list">
+                    {MOTION_PATTERNS.map((motion) => (
+                      <article class="ds-motion" key={motion.id}>
+                        <div class="ds-motion__preview">
+                          <DsCollapseDemo idPrefix={`ds-motion-${motion.id}`} />
+                        </div>
+                        <div class="ds-motion__body">
+                          <h3 class="ds-motion__title">{motion.name}</h3>
+                          <div class="ds-motion__tokens">
+                            <code class="ds-token">{motion.duration}</code>
+                            <code class="ds-token">{motion.easing}</code>
+                          </div>
+                          <p class="ds-motion__desc">{motion.description}</p>
+                          <p class="ds-motion__note">{motion.accessibility}</p>
+                        </div>
+                      </article>
                     ))}
                   </div>
                 </div>

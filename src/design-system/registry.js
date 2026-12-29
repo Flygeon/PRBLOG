@@ -175,6 +175,20 @@ export const CONTROLS = [
       'mat-focus-indicator',
     ],
   },
+  {
+    id: 'collapse-motion',
+    name: '折叠动效',
+    classes: [
+      'ds-collapse',
+      'ds-collapse__inner',
+      'ds-collapse-demo',
+      'ds-collapse-demo__trigger',
+      'ds-collapse-demo__icon',
+      'ds-collapse-demo__panel',
+      'ds-collapse-demo__list',
+      'ds-collapse-demo__item',
+    ],
+  },
 ];
 
 export const PATTERNS = [
@@ -217,6 +231,7 @@ export const PATTERNS = [
   { id: 'repo-card', name: '仓库卡片', prefixes: ['repo-card'] },
   { id: 'cp-card', name: '版权卡片', prefixes: ['cp-card'], classes: ['mat-ripple'] },
   { id: 'fallback-banner', name: '备用提示', classes: ['fallback-banner'] },
+  { id: 'ds-motion', name: '动效模式', prefixes: ['ds-motion'] },
   {
     id: 'ds-page',
     name: '设计系统页',
@@ -313,6 +328,7 @@ export const COMPONENTS = [
   'DsButtonDemo',
   'DsCardDemo',
   'DsCodeBlockDemo',
+  'DsCollapseDemo',
   'DsExpansionPanelDemo',
   'DsFabDemo',
   'DsFriendCardDemo',

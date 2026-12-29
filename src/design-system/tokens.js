@@ -182,6 +182,17 @@ export const EASINGS = [
   { name: 'emphasized', cssVar: '--ds-ease-emphasized', value: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
 ];
 
+export const MOTION_PATTERNS = [
+  {
+    id: 'collapse',
+    name: '展开 / 收起',
+    duration: '--ds-duration-normal',
+    easing: '--ds-ease-standard',
+    description: '内容高度在 1fr 与 0fr 之间过渡并同步淡入淡出，箭头旋转 90°，连接线同步显隐。',
+    accessibility: '收起后通过 inert 与 aria-hidden 移出键盘焦点和无障碍树；开启“减少动态效果”时取消过渡。',
+  },
+];
+
 export const BREAKPOINTS = [
   { name: 'sm', cssVar: '--ds-breakpoint-sm', value: '599px' },
   { name: 'md', cssVar: '--ds-breakpoint-md', value: '960px' },

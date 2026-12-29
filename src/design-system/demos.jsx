@@ -594,6 +594,41 @@ export function DsCodeBlockDemo() {
   );
 }
 
+export function DsCollapseDemo({ idPrefix = 'ds-collapse-demo' } = {}) {
+  const [open, setOpen] = useState(true);
+  const panelId = `${idPrefix}-panel`;
+
+  return (
+    <div class="ds-collapse-demo">
+      <button
+        type="button"
+        class="ds-collapse-demo__trigger"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Icon name="chevron_right" class="ds-collapse-demo__icon" />
+        分组标题
+      </button>
+      <div
+        class="ds-collapse ds-collapse-demo__panel"
+        id={panelId}
+        data-open={open ? 'true' : 'false'}
+        aria-hidden={!open}
+        inert={open ? undefined : ''}
+      >
+        <div class="ds-collapse__inner">
+          <ul class="ds-collapse-demo__list">
+            <li class="ds-collapse-demo__item">条目一</li>
+            <li class="ds-collapse-demo__item">条目二</li>
+            <li class="ds-collapse-demo__item">条目三</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function DsExpansionPanelDemo() {
   const [expanded, setExpanded] = useState(true);
 
