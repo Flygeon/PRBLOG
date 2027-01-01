@@ -4,5 +4,6 @@ import './styles/design-system.css';
 import './styles/layout.css';
 import './styles/friends.css';
 import './styles/archive.css';
+import './styles/tags.css';
 
 render(<App />, document.getElementById('app'));

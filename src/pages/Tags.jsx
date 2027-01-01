@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { peekIndex } from '../lib/api.js';
 import { postLinkProps } from '../lib/post.js';
 import { Icon } from '../components/Icon.jsx';
+
+// Keep in sync with --ds-duration-normal: the whole tag cloud fades out for this
+// long, then the new set of chips fades back in.
+const FADE_MS = 200;
 
 function allTagsOf(posts) {
   const map = new Map();
@@ -11,32 +15,101 @@ function allTagsOf(posts) {
   return Array.from(map, ([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count);
 }
 
+function prefersReducedMotion() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function Tags({ s }) {
   const list = peekIndex() ?? [];
-  const [activeTag, setActiveTag] = useState(null);
+  // What the chip cloud currently shows: null => every tag, otherwise only that tag.
+  const [shownTag, setShownTag] = useState(null);
   const [filtered, setFiltered] = useState([]);
+  const [resultsTag, setResultsTag] = useState(null);
+  const [resultsLeaving, setResultsLeaving] = useState(false);
+  // Group fade state. `leaving` is cleared only when the fade-out window ends;
+  // `entering` marks freshly swapped chips that were mounted invisible and are
+  // about to fade in (cleared after the browser has painted them once).
+  const [leaving, setLeaving] = useState(false);
+  const [entering, setEntering] = useState(false);
+  const timers = useRef([]);
+
+  const clearTimers = () => {
+    timers.current.forEach((id) => window.clearTimeout(id));
+    timers.current = [];
+  };
+
+  const after = (ms, fn) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
 
   useEffect(() => {
-    setActiveTag(null);
-    setFiltered([]);
     const tag = new URLSearchParams(location.search).get('tag');
-    if (tag) {
-      setActiveTag(tag);
-      setFiltered(list.filter((p) => (p.tags || []).includes(tag)));
-    }
+    if (!tag) return;
+    const posts = list.filter((p) => (p.tags || []).includes(tag));
+    setFiltered(posts);
+    setResultsTag(tag);
+    if (allTagsOf(list).some((t) => t.tag === tag)) setShownTag(tag);
   }, []);
 
+  useEffect(() => () => clearTimers(), []);
+
+  // Let the invisible state paint once, then transition the new chips in.
+  useEffect(() => {
+    if (!entering) return;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setEntering(false));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      if (inner) cancelAnimationFrame(inner);
+    };
+  }, [entering]);
+
   const allTags = allTagsOf(list);
-  const knownActiveTag = allTags.some((t) => t.tag === activeTag) ? activeTag : null;
+  const visibleTags = shownTag ? allTags.filter((t) => t.tag === shownTag) : allTags;
+  const resultsOpen = resultsTag !== null;
 
   const selectTag = (tag) => {
-    if (activeTag === tag) {
-      setActiveTag(null);
-      setFiltered([]);
+    clearTimers();
+    const reduced = prefersReducedMotion();
+
+    // Every change goes through the same group fade: cloud out -> swap -> cloud in.
+    if (reduced) {
+      setLeaving(false);
+      setEntering(false);
+      if (shownTag === tag) {
+        setShownTag(null);
+        setResultsLeaving(false);
+        setResultsTag(null);
+        setFiltered([]);
+      } else {
+        setShownTag(tag);
+        setResultsTag(tag);
+        setResultsLeaving(false);
+        setFiltered(list.filter((p) => (p.tags || []).includes(tag)));
+      }
       return;
     }
-    setActiveTag(tag);
-    setFiltered(list.filter((p) => (p.tags || []).includes(tag)));
+
+    const deselecting = shownTag === tag;
+    setLeaving(true);
+    setResultsLeaving(true);
+    after(FADE_MS, () => {
+      setLeaving(false);
+      setEntering(true);
+      if (deselecting) {
+        setShownTag(null);
+        setResultsTag(null);
+        setResultsLeaving(false);
+        setFiltered([]);
+      } else {
+        setShownTag(tag);
+        setResultsTag(tag);
+        setResultsLeaving(false);
+        setFiltered(list.filter((p) => (p.tags || []).includes(tag)));
+      }
+    });
   };
 
   return (
@@ -45,10 +118,15 @@ export function Tags({ s }) {
         <h1 class="tags-page__title">
           {s.nav.tags} <span class="tags-page__count">{s.tags.count(allTags.length)}</span>
         </h1>
-        <div class="tags-page__cloud">
-          {allTags.map((t) => {
-            if (knownActiveTag && knownActiveTag !== t.tag) return null;
-            const active = activeTag === t.tag;
+        <div
+          class={
+            'tags-page__cloud' +
+            (leaving ? ' tags-page__cloud--leaving' : '') +
+            (entering ? ' tags-page__cloud--enter' : '')
+          }
+        >
+          {visibleTags.map((t) => {
+            const active = shownTag === t.tag;
             return (
               <button
                 type="button"
@@ -65,12 +143,12 @@ export function Tags({ s }) {
             );
           })}
         </div>
-        {activeTag ? (
-          <>
+        {resultsOpen ? (
+          <div class={'tags-page__results' + (resultsLeaving ? ' tags-page__results--leaving' : '')}>
             <h2 class="tags-page__subtitle">
               <Icon name="sell" />
               {' '}
-              {activeTag}{' '}
+              {resultsTag}{' '}
               <span class="tags-page__badge">{s.posts.short(filtered.length)}</span>
             </h2>
             <div class="tags-page__list">
@@ -82,7 +160,7 @@ export function Tags({ s }) {
                 </a>
               ))}
             </div>
-          </>
+          </div>
         ) : null}
       </div>
     </app-tags>
