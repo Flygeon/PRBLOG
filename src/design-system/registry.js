@@ -103,6 +103,11 @@ export const CONTROLS = [
     classes: ['tag-chip', 'tag-chip--active', 'tag-chip__count', ...MATERIAL_CHIP_CLASSES],
   },
   {
+    id: 'link',
+    name: '内联链接',
+    classes: ['ds-link', 'ds-link--plain'],
+  },
+  {
     id: 'icon',
     name: '图标',
     classes: [
@@ -335,6 +340,7 @@ export const COMPONENTS = [
   'DsIconButtonDemo',
   'DsInputDemo',
   'DsListItemDemo',
+  'DsLinkDemo',
   'DsSearchFieldDemo',
   'DsTabs',
   'DsTabsDemo',

@@ -363,6 +363,14 @@ function TocNav({ items, s }) {
     window.scrollTo({ top, behavior: 'smooth' });
   };
 
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    const m = machine.current;
+    m.pinned = null;
+    m.userScrolled = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const active = Math.max(0, reached - 1);
   const nodes = geo?.nodes ?? [];
   const total = items.length;
@@ -468,6 +476,12 @@ function TocNav({ items, s }) {
           </svg>
         </div>
       </ul>
+      <button type="button" class="toc__top" onClick={scrollToTop}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"></path>
+        </svg>{' '}
+        {s.article.backToTop}{' '}
+      </button>
     </nav>
   );
 }

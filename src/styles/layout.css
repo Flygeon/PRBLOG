@@ -14,6 +14,17 @@ app-nav-fab {
   text-decoration: none;
 }
 
+.detail__license {
+  margin: var(--ds-space-8) 0 0;
+  padding: var(--ds-space-4) var(--ds-space-5);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: var(--mat-sys-body-medium-size);
+  line-height: var(--mat-sys-body-medium-line-height);
+}
+
 .post-card,
 .friend-card,
 .repo-card,
@@ -124,6 +135,7 @@ app-nav-fab {
 }
 
 .nav-fab--scrolled .nav-fab__toggle {
+  display: none;
   opacity: 1;
   pointer-events: auto;
   transform: none;
@@ -249,5 +261,9 @@ app-nav-fab {
     opacity: 1;
     pointer-events: auto;
     transform: none;
+  }
+
+  .nav-fab--scrolled .nav-fab__toggle {
+    display: inline-flex;
   }
 }

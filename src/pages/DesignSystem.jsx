@@ -11,6 +11,7 @@ import {
   DsIconButtonDemo,
   DsInputDemo,
   DsListItemDemo,
+  DsLinkDemo,
   DsSearchFieldDemo,
   DsTabs,
   DsTabsDemo,
@@ -83,6 +84,8 @@ function renderControl(id) {
       return <DsSearchFieldDemo />;
     case 'tag':
       return <DsTagDemo />;
+    case 'link':
+      return <DsLinkDemo />;
     case 'icon':
       return <Icon name="home" class="ds-icon-demo" />;
     case 'tabs':

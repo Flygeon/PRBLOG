@@ -1,0 +1,40 @@
+.toc__top {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--ds-space-2);
+  padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-5);
+  border: 0;
+  border-radius: var(--mat-sys-corner-small);
+  background: transparent;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 50%, transparent);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--ds-duration-normal) var(--ds-ease-standard);
+}
+
+.toc__top:hover {
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 80%, transparent);
+}
+
+.toc__top:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: var(--ds-space-1);
+}
+
+.toc__top svg {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ds-space-1) * -0.5);
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

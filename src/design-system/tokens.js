@@ -213,6 +213,13 @@ export const CARD_SHADOW_TOKEN = {
   value: '0 12px 24px -4px rgba(0, 0, 0, 0.14)',
 };
 
+// 与批注 ::highlight(cp-annot) 共用的下划线参数，供正文内联链接复用。
+export const UNDERLINE_TOKENS = [
+  { name: 'decoration-color', cssVar: '--ds-underline-color', value: 'color-mix(in srgb, var(--mat-sys-primary) 75%, transparent)' },
+  { name: 'decoration-thickness', cssVar: '--ds-underline-thickness', value: '1.5px' },
+  { name: 'decoration-offset', cssVar: '--ds-underline-offset', value: '4px' },
+];
+
 export const ELEVATIONS = [
   ...ELEVATION_LEVELS.map((level) => ({ name: level, cssVar: `--mat-sys-${level}` })),
   { name: 'card', cssVar: CARD_SHADOW_TOKEN.cssVar },
@@ -244,7 +251,7 @@ export const M3_TOKENS = new Set([
 ]);
 
 export const DS_TOKEN_VALUES = new Map(
-  [...FONTS, ...SPACING, ...WEIGHTS, ...DURATIONS, ...EASINGS, ...BREAKPOINTS, CARD_SHADOW_TOKEN].map((item) => [item.cssVar, item.value]),
+  [...FONTS, ...SPACING, ...WEIGHTS, ...DURATIONS, ...EASINGS, ...BREAKPOINTS, CARD_SHADOW_TOKEN, ...UNDERLINE_TOKENS].map((item) => [item.cssVar, item.value]),
 );
 
 export const DS_TOKENS = new Set(DS_TOKEN_VALUES.keys());

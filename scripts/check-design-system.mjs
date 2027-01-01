@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   COLOR_VARS,
+  UNDERLINE_TOKENS,
   CORNER_TOKENS,
   DS_TOKEN_VALUES,
   DS_TOKENS,
@@ -94,6 +95,7 @@ const MOTION_VARS = new Set([...DURATION_VARS, ...EASING_VARS]);
 const RADIUS_VARS = new Set(CORNER_TOKENS.map((name) => `--mat-sys-corner-${name}`));
 const ELEVATION_VARS = new Set(ELEVATION_LEVELS.map((name) => `--mat-sys-${name}`));
 const COLOR_VAR_SET = new Set(COLOR_VARS);
+const COLOR_VAR_SET_WITH_UNDERLINE = new Set([...COLOR_VARS, ...UNDERLINE_TOKENS.map((item) => item.cssVar)]);
 const BREAKPOINT_VALUES = new Set(BREAKPOINTS.map((item) => item.value));
 
 function splitTopLevel(value) {
@@ -152,11 +154,12 @@ function checkGenericVars(value, file, line) {
   }
 }
 
-function validateColor(value) {
+function validateColor(value, prop) {
   const raw = findRawColor(value);
   if (raw) return `禁止使用颜色字面量 ${raw}，请使用 --mat-sys-* 颜色令牌`;
+  const allowed = prop === 'text-decoration-color' ? COLOR_VAR_SET_WITH_UNDERLINE : COLOR_VAR_SET;
   for (const name of varNames(value)) {
-    if (!COLOR_VAR_SET.has(name)) return `颜色属性只能使用设计系统颜色令牌，发现 ${name}`;
+    if (!allowed.has(name)) return `颜色属性只能使用设计系统颜色令牌，发现 ${name}`;
   }
   return null;
 }
@@ -326,7 +329,7 @@ const MOTION_PROPS = new Set([
 function validateCssDeclaration(prop, value, file, line) {
   checkGenericVars(value, file, line);
   if (COLOR_PROPS.has(prop)) {
-    const message = validateColor(value);
+    const message = validateColor(value, prop);
     if (message) report(file, line, 'color', message);
     return;
   }

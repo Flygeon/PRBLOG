@@ -26,6 +26,33 @@
   --ds-breakpoint-sm: 599px;
   --ds-breakpoint-md: 960px;
   --ds-shadow-card: 0 12px 24px -4px rgba(0, 0, 0, 0.14);
+  --ds-underline-color: color-mix(in srgb, var(--mat-sys-primary) 75%, transparent);
+  --ds-underline-thickness: 1.5px;
+  --ds-underline-offset: 4px;
+}
+
+.ds-link,
+.ds-link--plain {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ds-underline-color);
+  text-decoration-thickness: var(--ds-underline-thickness);
+  text-underline-offset: var(--ds-underline-offset);
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-link:hover,
+.ds-link--plain:hover {
+  color: var(--mat-sys-primary);
+  text-decoration-color: var(--mat-sys-primary);
+}
+
+.ds-link:focus-visible,
+.ds-link--plain:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: var(--ds-space-1);
+  border-radius: var(--mat-sys-corner-small);
 }
 
 .ds-page {

@@ -629,6 +629,15 @@ export function DsCollapseDemo({ idPrefix = 'ds-collapse-demo' } = {}) {
   );
 }
 
+export function DsLinkDemo() {
+  return (
+    <p class="ds-demo-md">
+      这是一段包含<a class="ds-link" href="#ds-link-demo" onClick={(e) => e.preventDefault()}>内联链接</a>的示例文字，
+      以及<a class="ds-link ds-link--plain" href="#ds-link-demo" onClick={(e) => e.preventDefault()}>继承文字颜色</a>的变体。
+    </p>
+  );
+}
+
 export function DsExpansionPanelDemo() {
   const [expanded, setExpanded] = useState(true);
 

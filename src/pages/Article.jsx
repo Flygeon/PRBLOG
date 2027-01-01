@@ -164,6 +164,18 @@ export function Article({ slug, s, onOpenImage }) {
           {COMMENTS.annotations ? (
             <Annotations slug={post.slug} s={s} getRoot={() => mdRootRef.current} />
           ) : null}
+          <p class="detail__license">
+            {s.article.licenseBefore}
+            <a
+              class="ds-link ds-link--plain"
+              href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {s.article.licenseLink}
+            </a>
+            {s.article.licenseAfter}
+          </p>
           <Comments term={'/articles/' + post.slug} s={s} />
         </article>
         {hasToc ? (
