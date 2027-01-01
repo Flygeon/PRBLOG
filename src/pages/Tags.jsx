@@ -27,6 +27,7 @@ export function Tags({ s }) {
   }, []);
 
   const allTags = allTagsOf(list);
+  const knownActiveTag = allTags.some((t) => t.tag === activeTag) ? activeTag : null;
 
   const selectTag = (tag) => {
     if (activeTag === tag) {
@@ -45,19 +46,24 @@ export function Tags({ s }) {
           {s.nav.tags} <span class="tags-page__count">{s.tags.count(allTags.length)}</span>
         </h1>
         <div class="tags-page__cloud">
-          {allTags.map((t) => (
-            <button
-              type="button"
-              key={t.tag}
-              class={'tag-chip' + (activeTag === t.tag ? ' tag-chip--active' : '')}
-              onClick={() => selectTag(t.tag)}
-            >
-              <Icon name="sell" />
-              {' '}
-              {t.tag}{' '}
-              <span class="tag-chip__count">{t.count}</span>
-            </button>
-          ))}
+          {allTags.map((t) => {
+            if (knownActiveTag && knownActiveTag !== t.tag) return null;
+            const active = activeTag === t.tag;
+            return (
+              <button
+                type="button"
+                key={t.tag}
+                class={'tag-chip' + (active ? ' tag-chip--active' : '')}
+                aria-pressed={active}
+                onClick={() => selectTag(t.tag)}
+              >
+                <Icon name="sell" />
+                {' '}
+                {t.tag}{' '}
+                <span class="tag-chip__count">{t.count}</span>
+              </button>
+            );
+          })}
         </div>
         {activeTag ? (
           <>
